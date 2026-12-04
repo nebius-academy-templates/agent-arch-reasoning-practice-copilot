@@ -230,6 +230,9 @@ The architecture agent can render and live-preview Mermaid diagrams in your brow
 server, so Copilot can use it too. This is optional. Without it the agent still writes `.mmd`
 files through `save_diagram.py`.
 
+> **Note:** Copilot Free, and organizations whose Copilot policy disables third-party MCP servers,
+> cannot use this server. The exercise still works; the agent saves diagrams with `save_diagram.py`.
+
 ### VS Code
 
 `.vscode/mcp.json` already registers it as the `mermaid` server (runs `npx -y claude-mermaid`,
