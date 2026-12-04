@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log*
+*.log
+
+# Environment
+.env
+.env.*
+
+# Student-generated outputs (created during the exercise)
+output/adrs/*.md
+output/diagrams/*.svg
+output/diagrams/*.png
+output/diagrams/*.pdf
+output/rfc.md
+
+# Student-created agent files (copied from .template and filled in)
+team-lead/AGENTS.md
+team-lead-2/AGENTS.md
+team-lead-3/AGENTS.md
+.github/agents/architect.agent.md
+.github/agents/team_lead.agent.md
+.github/agents/team_lead_2.agent.md
+.github/agents/team_lead_3.agent.md
+.github/agents/rfc_writer.agent.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
