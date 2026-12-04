@@ -258,7 +258,7 @@ To stop prompts for the skill scripts:
   ```json
   "chat.tools.terminal.autoApprove": { "python3 skills/": true }
   ```
-- **Copilot CLI**: `copilot --agent=architect --allow-tool 'shell(python3)'`
+- **Copilot CLI**: `copilot --agent=architect --allow-tool='shell(python3:*)'`
   (see `copilot help permissions`).
 
 ---
