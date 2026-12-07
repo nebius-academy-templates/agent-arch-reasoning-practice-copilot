@@ -10,7 +10,7 @@
 > | `.claude/agents/*.md` (subagents) | custom agents `.github/agents/*.agent.md` |
 > | `team-lead*/CLAUDE.md` (standalone chatbot) | `team-lead*/AGENTS.md` |
 > | skill scripts in `skills/` | same scripts, plus agent skills in `.github/skills/*/SKILL.md` |
-> | claude-mermaid plugin | `claude-mermaid` MCP server in `.vscode/mcp.json` |
+> | claude-mermaid plugin | `claude-mermaid` MCP server in `.vscode/mcp.json` (VS Code) and `.github/mcp.json` (CLI) |
 > | `.claude/settings.json` permissions | VS Code terminal auto-approve / CLI `--allow-tool` |
 
 In this practice you will build agents from scratch: an engineering team lead chatbot, an architecture reasoning orchestrator, and an RFC writer subagent. The tools and data are provided — your job is to write the agent instructions.
@@ -70,7 +70,8 @@ arch-reasoning-agent-practice/
 │   │   └── rfc_writer.agent.md.template   ← Step 4: build the RFC writer subagent
 │   └── skills/                        ← Copilot agent skills that wrap skills/*.py
 │
-├── .vscode/mcp.json                   ← optional Mermaid preview MCP server
+├── .github/mcp.json                   ← Mermaid preview MCP server (Copilot CLI)
+├── .vscode/mcp.json                   ← Mermaid preview MCP server (VS Code)
 └── README.md
 ```
 
@@ -230,8 +231,8 @@ The architecture agent can render and live-preview Mermaid diagrams in your brow
 server, so Copilot can use it too. This is optional. Without it the agent still writes `.mmd`
 files through `save_diagram.py`.
 
-> **Note:** Copilot Free, and organizations whose Copilot policy disables third-party MCP servers,
-> cannot use this server. The exercise still works; the agent saves diagrams with `save_diagram.py`.
+> **Note:** an organization can turn off MCP servers in its Copilot policy. Then the agent still
+> saves diagrams with `save_diagram.py`, but you get no live preview.
 
 ### VS Code
 
@@ -241,7 +242,9 @@ The architect agent gets its tools through `'mermaid/*'` in its `tools` list.
 
 ### Copilot CLI
 
-Run `/mcp add` inside `copilot`, name it `mermaid`, type `local`, command `npx -y claude-mermaid`.
+`.github/mcp.json` already registers the same `mermaid` server. The CLI loads it only from a
+*trusted* folder: when `copilot` starts in this repository and asks to trust the folder, say yes.
+Check with `copilot mcp list`. Allow its tools without prompts with `--allow-tool='mermaid'`.
 
 ### Verify it works
 

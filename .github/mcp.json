@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mermaid": {
+      "type": "local",
+      "command": "npx",
+      "args": ["-y", "claude-mermaid"],
+      "tools": ["*"]
+    }
+  }
+}
