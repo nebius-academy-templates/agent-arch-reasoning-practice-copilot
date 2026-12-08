@@ -1,9 +1,0 @@
-{
-  "servers": {
-    "mermaid": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "claude-mermaid"]
-    }
-  }
-}

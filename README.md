@@ -1,17 +1,6 @@
 # Practice — Building an Architecture Reasoning Agent (GitHub Copilot edition)
 
-> This is a GitHub Copilot port of [nebius-academy-templates/agent-arch-reasoning-practice](https://github.com/nebius-academy-templates/agent-arch-reasoning-practice).
-> It works with Copilot agent mode in VS Code and with the Copilot CLI (`copilot`).
-> Claude Code concepts map to Copilot like this:
->
-> | Claude Code | GitHub Copilot |
-> |---|---|
-> | `CLAUDE.md` (main agent) | custom agent `.github/agents/architect.agent.md` |
-> | `.claude/agents/*.md` (subagents) | custom agents `.github/agents/*.agent.md` |
-> | `team-lead*/CLAUDE.md` (standalone chatbot) | `team-lead*/AGENTS.md` |
-> | skill scripts in `skills/` | same scripts, plus agent skills in `.github/skills/*/SKILL.md` |
-> | claude-mermaid plugin | `claude-mermaid` MCP server in `.vscode/mcp.json` (VS Code) and `.github/mcp.json` (CLI) |
-> | `.claude/settings.json` permissions | VS Code terminal auto-approve / CLI `--allow-tool` |
+You will use GitHub Copilot: agent mode in VS Code, or the Copilot CLI (`copilot`).
 
 In this practice you will build agents from scratch: an engineering team lead chatbot, an architecture reasoning orchestrator, and an RFC writer subagent. The tools and data are provided — your job is to write the agent instructions.
 
@@ -70,8 +59,6 @@ arch-reasoning-agent-practice/
 │   │   └── rfc_writer.agent.md.template   ← Step 4: build the RFC writer subagent
 │   └── skills/                        ← Copilot agent skills that wrap skills/*.py
 │
-├── .github/mcp.json                   ← Mermaid preview MCP server (Copilot CLI)
-├── .vscode/mcp.json                   ← Mermaid preview MCP server (VS Code)
 └── README.md
 ```
 
@@ -224,27 +211,52 @@ cp .github/agents/rfc_writer.agent.md.template .github/agents/rfc_writer.agent.m
 
 ---
 
-## Setting up the Mermaid diagram preview
+## Connecting the Mermaid MCP server
 
-The architecture agent can render and live-preview Mermaid diagrams in your browser with the
-[`claude-mermaid`](https://github.com/veelenga/claude-mermaid) MCP server. It is a plain MCP
-server, so Copilot can use it too. This is optional. Without it the agent still writes `.mmd`
-files through `save_diagram.py`.
+In this step you connect an external tool to Copilot yourself. The
+[`claude-mermaid`](https://github.com/veelenga/claude-mermaid) MCP server lets the architecture
+agent render and live-preview Mermaid diagrams in your browser. Without it the agent still writes
+`.mmd` files through `save_diagram.py`, but you get no live preview.
 
-> **Note:** an organization can turn off MCP servers in its Copilot policy. Then the agent still
-> saves diagrams with `save_diagram.py`, but you get no live preview.
+You need Node.js 18 or later (`node --version`). Name the server exactly `mermaid`: the architect
+agent gets its tools through `'mermaid/*'` in its `tools` list.
 
-### VS Code
-
-`.vscode/mcp.json` already registers it as the `mermaid` server (runs `npx -y claude-mermaid`,
-needs Node.js). Open the file and click **Start**, or run **MCP: List Servers** and start `mermaid`.
-The architect agent gets its tools through `'mermaid/*'` in its `tools` list.
+> **Note:** an organization can turn off MCP servers in its Copilot policy. Then you cannot
+> connect the server, but the rest of the exercise still works.
 
 ### Copilot CLI
 
-`.github/mcp.json` already registers the same `mermaid` server. The CLI loads it only from a
-*trusted* folder: when `copilot` starts in this repository and asks to trust the folder, say yes.
-Check with `copilot mcp list`. Allow its tools without prompts with `--allow-tool='mermaid'`.
+Add the server to your user configuration (`~/.copilot/mcp-config.json`):
+
+```bash
+copilot mcp add mermaid -- npx -y claude-mermaid
+copilot mcp list          # mermaid must appear under "User servers"
+```
+
+Start the agent and allow the Mermaid tools without prompts:
+
+```bash
+copilot --agent=architect --allow-tool='mermaid'
+```
+
+### VS Code
+
+1. Create `.vscode/mcp.json` in the repository root:
+   ```json
+   {
+     "servers": {
+       "mermaid": {
+         "type": "stdio",
+         "command": "npx",
+         "args": ["-y", "claude-mermaid"]
+       }
+     }
+   }
+   ```
+2. Click **Start** above the `mermaid` entry in the file, or run **MCP: List Servers** from the
+   Command Palette and start `mermaid`.
+3. In Chat, select the **architect** agent. Open the tools menu and make sure the `mermaid` tools
+   are on.
 
 ### Verify it works
 

@@ -32,3 +32,6 @@ team-lead-3/AGENTS.md
 __pycache__/
 *.pyc
 *.pyo
+
+# Student-created MCP config
+.vscode/mcp.json
